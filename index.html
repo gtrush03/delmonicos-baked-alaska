@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Delmonico's — The dessert that changed American dining</title>
+  <meta name="description" content="In 1876, our pastry chef created Baked Alaska for a diplomatic dinner celebrating the purchase of Alaska. One hundred and fifty years later, we still torch it tableside.">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:title" content="Delmonico's — Baked Alaska, since 1876">
+  <meta property="og:description" content="The dessert that changed American dining. Still torched tableside. Still on the original Limoges china.">
+  <meta property="og:image" content="/assets/hero.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="/assets/hero.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg0:#faf8f3;
+      --bg1:#ffffff;
+      --bg2:#f4efe3;
+      --ink0:#1a1612;
+      --ink1:#3c3834;
+      --ink-mute:#7f7c77;
+      --line:#d8d6d1;
+      --line-strong:#b7b4b0;
+      --accent:#d4af37;
+      --accent-soft:#ebdba8;
+      --accent-deep:#a8862a;
+      --espresso:#2c1810;
+      --display:'Cormorant Garamond', 'Times New Roman', serif;
+      --body:'EB Garamond', Georgia, 'Times New Roman', serif;
+      --mono:'IBM Plex Mono', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg0); color: var(--ink0);
+      font-family: var(--body);
+      font-size: clamp(17px, 0.5vw + 14px, 19px); line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      font-feature-settings: "onum","liga","kern";
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
+    .narrow { max-width: 720px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 32px); }
+
+    /* Cream linen pseudo-texture (since the imagen call failed, we paint it) */
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        radial-gradient(at 20% 10%, rgba(212,175,55,.06) 0%, transparent 40%),
+        radial-gradient(at 90% 80%, rgba(44,24,16,.04) 0%, transparent 50%);
+    }
+    body::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42  0 0 0 0 0.32  0 0 0 0 0.20  0 0 0 0.32 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/></svg>");
+      opacity: .15;
+      mix-blend-mode: multiply;
+    }
+    main, nav, footer, section { position: relative; z-index: 1; }
+
+    /* Nav */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      padding: 18px clamp(20px, 4vw, 32px);
+      display: flex; justify-content: space-between; align-items: center;
+      background: linear-gradient(to bottom, color-mix(in srgb, var(--bg0) 92%, transparent), color-mix(in srgb, var(--bg0) 0%, transparent));
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    nav .brand {
+      font-family: var(--display); font-weight: 500; color: var(--ink0);
+      text-decoration: none; font-size: 22px; letter-spacing: 0.01em; font-style: italic;
+    }
+    nav .brand .amp { color: var(--accent); font-style: normal; }
+    nav .meta {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+    @media (max-width: 600px) { nav .meta { display: none; } }
+
+    /* Hero */
+    .hero {
+      position: relative; min-height: 100vh; display: flex; align-items: flex-end;
+      padding: 0 0 clamp(56px, 8vw, 96px); overflow: hidden;
+    }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-bg::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(26,22,18,.18) 0%, rgba(250,248,243,.05) 38%, rgba(250,248,243,.7) 78%, var(--bg0) 100%);
+    }
+    .hero-bg::before {
+      content: ""; position: absolute; inset: 0; z-index: 1;
+      background: radial-gradient(ellipse at 65% 40%, rgba(212,175,55,.18) 0%, transparent 55%);
+    }
+    .hero-content { position: relative; z-index: 2; padding: 0 clamp(20px, 5vw, 48px); max-width: 900px; }
+
+    .kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--espresso);
+      padding: 9px 16px;
+      border: 1px solid var(--accent);
+      background: color-mix(in srgb, var(--bg0) 70%, transparent);
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+    .kicker .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(44px, 8.5vw, 104px); line-height: 0.98; letter-spacing: -0.02em;
+      font-weight: 500; font-style: italic;
+      margin-top: 28px;
+      color: var(--ink0);
+      max-width: 14ch;
+    }
+    .hero h1 em {
+      font-style: normal; color: var(--accent-deep);
+      font-weight: 600;
+      position: relative;
+    }
+    .hero h1 em::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0.04em; height: 0.06em;
+      background: var(--accent);
+      opacity: .55;
+    }
+    .hero .lede {
+      color: var(--ink1); margin-top: 32px;
+      font-size: clamp(17px, 0.6vw + 14px, 21px); max-width: 56ch; line-height: 1.6;
+    }
+    .hero .ctas { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 52px; padding: 0 28px;
+      border-radius: 4px; font-weight: 500; font-size: 14px;
+      text-decoration: none; transition: transform .2s ease, background .2s ease;
+      font-family: var(--mono); letter-spacing: 0.16em; text-transform: uppercase;
+    }
+    .btn-primary { background: var(--espresso); color: var(--bg0); border: 1px solid var(--espresso); }
+    .btn-primary:hover { background: var(--ink0); }
+    .btn-ghost { background: transparent; color: var(--espresso); border: 1px solid var(--ink-mute); }
+    .btn-ghost:hover { border-color: var(--espresso); }
+
+    /* Section base */
+    section.composed { padding: clamp(96px, 12vw, 160px) 0; }
+    .eyebrow {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--accent-deep); margin-bottom: 18px;
+      display: inline-block;
+    }
+    .composed h2 {
+      font-family: var(--display);
+      font-size: clamp(36px, 5.5vw, 64px); line-height: 1.04; letter-spacing: -0.015em;
+      font-weight: 500; font-style: italic; color: var(--ink0);
+      margin-bottom: 32px;
+    }
+    .composed h2 em { font-style: normal; color: var(--accent-deep); font-weight: 600; }
+
+    /* Hairline rule (architectural) */
+    .hairline { border: none; border-top: 1px solid var(--line); max-width: 100%; margin: 0; }
+    .ornament {
+      display: block; text-align: center;
+      color: var(--accent); font-family: var(--display); font-style: italic;
+      font-size: 28px;
+      margin: 56px auto;
+      letter-spacing: 1em;
+      padding-left: 1em;
+    }
+
+    /* Chapter I — Origin (narrative-quote) */
+    .composed-narrative-quote .narrow { max-width: 740px; }
+    .composed-narrative-quote p {
+      font-family: var(--body);
+      font-size: clamp(18px, 0.6vw + 14px, 22px);
+      line-height: 1.65;
+      color: var(--ink1);
+    }
+    .composed-narrative-quote p::first-letter {
+      font-family: var(--display); font-style: italic;
+      font-size: 4.5em; line-height: 0.86;
+      float: left; padding: 0.04em 0.14em 0 0;
+      color: var(--accent-deep); font-weight: 600;
+    }
+    .archive-figure { margin: 48px 0 0; }
+    .archive-figure img {
+      width: 100%; aspect-ratio: 16/9; object-fit: cover;
+      border-radius: 2px;
+      filter: sepia(0.18) saturate(0.95);
+    }
+    .archive-caption {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--ink-mute); margin-top: 14px;
+      text-align: center;
+    }
+
+    /* Chapter II — Composition (list-grid) */
+    .composed-list-grid { background: var(--bg1); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .composition-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+    .composition-list li {
+      display: grid; grid-template-columns: 1fr; gap: 8px;
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+    }
+    .composition-list li:last-child { border-bottom: 1px solid var(--line); }
+    @media (min-width: 720px) {
+      .composition-list li { grid-template-columns: 1fr 2fr; gap: 32px; align-items: baseline; }
+    }
+    .composition-list .label {
+      font-family: var(--display); font-style: italic; font-size: clamp(20px, 1.5vw, 26px);
+      font-weight: 500; color: var(--ink0); letter-spacing: -0.005em;
+    }
+    .composition-list .detail {
+      color: var(--ink1); font-size: clamp(16px, 0.4vw + 14px, 18px); line-height: 1.6;
+    }
+    .composed-list-grid .note {
+      margin-top: 36px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--ink-mute); text-align: center;
+    }
+    .detail-strip {
+      margin: 56px 0 0;
+      display: grid; gap: 8px; grid-template-columns: 1fr;
+    }
+    @media (min-width: 720px) { .detail-strip { grid-template-columns: 1fr 1fr; } }
+    .detail-strip img {
+      width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 2px;
+    }
+
+    /* Chapter III — Tableside (photo-essay) */
+    .composed-photo-essay { padding: 0; }
+    .composed-photo-essay .full-img {
+      width: 100%; aspect-ratio: 16/9; object-fit: cover;
+      filter: contrast(1.02);
+    }
+    .composed-photo-essay .copy-block {
+      max-width: 720px; margin: 0 auto;
+      padding: clamp(72px, 10vw, 120px) clamp(20px, 5vw, 32px);
+    }
+    .composed-photo-essay .triptych {
+      list-style: none; padding: 0; counter-reset: trip;
+      display: grid; gap: 0;
+    }
+    .composed-photo-essay .triptych li {
+      counter-increment: trip;
+      display: grid; grid-template-columns: 60px 1fr; gap: 28px; align-items: baseline;
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+    }
+    .composed-photo-essay .triptych li::before {
+      content: "0" counter(trip);
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em;
+      color: var(--accent-deep);
+    }
+    .composed-photo-essay .triptych li:last-child { border-bottom: 1px solid var(--line); }
+    .composed-photo-essay .triptych span {
+      font-family: var(--display); font-style: italic; font-weight: 400;
+      font-size: clamp(20px, 2.4vw, 30px); line-height: 1.35; color: var(--ink0);
+    }
+
+    /* Chapter IV — Timeline */
+    .composed-timeline { background: var(--bg2); }
+    .timeline-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+    .timeline-list li {
+      display: grid; grid-template-columns: 1fr; gap: 6px;
+      padding: 24px 0;
+      border-top: 1px solid var(--line-strong);
+    }
+    .timeline-list li:last-child { border-bottom: 1px solid var(--line-strong); }
+    @media (min-width: 720px) {
+      .timeline-list li { grid-template-columns: 140px 1fr; gap: 32px; align-items: baseline; }
+    }
+    .timeline-list .year {
+      font-family: var(--mono); font-size: 14px; letter-spacing: 0.04em;
+      color: var(--accent-deep); font-weight: 500;
+    }
+    .timeline-list .event {
+      font-family: var(--body); color: var(--ink1); line-height: 1.55;
+      font-size: clamp(16px, 0.4vw + 14px, 18px);
+    }
+
+    /* Chapter V — Contact */
+    .composed-contact-card { background: var(--espresso); color: var(--bg0); }
+    .composed-contact-card .eyebrow { color: var(--accent); }
+    .composed-contact-card h2 { color: var(--bg0); }
+    .composed-contact-card h2 em { color: var(--accent); }
+    .composed-contact-card .body-line { color: color-mix(in srgb, var(--bg0) 75%, transparent); margin-bottom: 36px; max-width: 56ch; }
+    .contact-dl {
+      display: grid; grid-template-columns: 1fr; gap: 18px 32px; margin: 0;
+      border-top: 1px solid color-mix(in srgb, var(--bg0) 12%, transparent);
+      padding-top: 36px;
+    }
+    @media (min-width: 720px) { .contact-dl { grid-template-columns: 160px 1fr; } }
+    .contact-dl dt {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .contact-dl dd {
+      margin: 0; color: var(--bg0); font-size: clamp(16px, 0.4vw + 14px, 19px);
+      font-family: var(--body); line-height: 1.5;
+    }
+    .contact-dl dd a { color: var(--accent); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+    .contact-dl dd a:hover { border-bottom-color: var(--accent); }
+
+    .reservation-cta { margin-top: 48px; }
+    .reservation-cta .btn-primary {
+      background: var(--accent); color: var(--espresso); border-color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 56px 0 80px;
+      background: var(--bg0);
+    }
+    footer .row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; align-items: flex-start;
+    }
+    footer .made {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--ink-mute);
+    }
+    footer .crest {
+      font-family: var(--display); font-style: italic; color: var(--ink0);
+      font-size: 24px; line-height: 1; margin-bottom: 8px;
+    }
+    footer .crest em { color: var(--accent-deep); font-style: normal; }
+    footer p.attr {
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--ink-mute); margin-top: 8px;
+    }
+
+    /* Reveal animation (modern, scroll-driven) */
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal { opacity: 0; transform: translateY(24px); animation: rise .9s ease-out forwards; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+      @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+    }
+
+    /* Hand-torched meringue SVG, gentle flicker on the flame */
+    .meringue-mark { display: block; margin: 0 auto 24px; color: var(--accent); }
+    .meringue-mark .flame { animation: flick 1.6s ease-in-out infinite alternate; transform-origin: 60px 22px; }
+    @keyframes flick {
+      0% { transform: scale(1) translateY(0); opacity: .9; }
+      100% { transform: scale(1.05) translateY(-1px); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .meringue-mark .flame { animation: none; }
+    }
+
+    /* Watermark */
+    .genie-watermark {
+      position: fixed; bottom: 14px; right: 14px;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px 6px 8px;
+      background: color-mix(in srgb, var(--bg0) 88%, transparent);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink-mute);
+      font: 11px/1 'IBM Plex Mono', monospace;
+      letter-spacing: 0.18em;
+      text-decoration: none;
+      text-transform: uppercase;
+      z-index: 9999;
+      transition: color .15s, border-color .15s;
+    }
+    .genie-watermark:hover { color: var(--ink0); border-color: var(--line-strong); }
+    @media (max-width: 480px) {
+      .genie-watermark { bottom: 10px; right: 10px; padding: 5px 10px 5px 6px; font-size: 10px; }
+    }
+
+    /* Safe area padding on the hero */
+    .hero-content {
+      padding-left: max(clamp(20px, 5vw, 48px), env(safe-area-inset-left));
+      padding-right: max(clamp(20px, 5vw, 48px), env(safe-area-inset-right));
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="brand">Delmonico's <span class="amp">·</span> est. 1837</a>
+  <span class="meta">since 1876 · Baked Alaska · NY</span>
+</nav>
+
+<main>
+
+<section class="hero">
+  <div class="hero-bg">
+    <img src="assets/hero.jpg" alt="A Baked Alaska torched at the table — golden meringue dome on a Limoges plate.">
+  </div>
+  <div class="hero-content">
+    <span class="kicker"><span class="dot"></span>Delmonico's · New York · since 1876</span>
+    <h1>The dessert that <em>changed</em> American dining.</h1>
+    <p class="lede">In 1876, our pastry chef created Baked Alaska for a diplomatic dinner celebrating the purchase of Alaska. One hundred and fifty years later, we still torch it tableside, still serve it on the original china, still believe a meal is incomplete without theater.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="mailto:reservations@delmonico.com">Reserve a table</a>
+      <a class="btn btn-ghost" href="#chapter-i">Read the history</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────  Chapter I  ───────────────────────────── -->
+<section class="composed composed-narrative-quote reveal" id="chapter-i">
+  <div class="narrow">
+    <p class="eyebrow">Chapter I</p>
+    <h2>The <em>Origin</em></h2>
+    <p>On May 24th, 1876, Secretary of State William H. Seward hosted a dinner at Delmonico's to celebrate the purchase of Alaska from Russia. Our pastry chef, Charles Ranhofer, created a dessert to commemorate the occasion: a dome of vanilla ice cream, encased in sponge cake, covered in meringue, and torched until golden. He named it <em>Baked Alaska</em>. The dish became legend. It remains our signature — the only item on the menu that has never changed.</p>
+
+    <figure class="archive-figure">
+      <img src="assets/section-1.jpg" alt="Archival photograph of an 1876 Delmonico's dining room, soft sepia tones, chandeliers and white linen.">
+      <figcaption class="archive-caption">Archival photograph · Delmonico's private collection, 1876</figcaption>
+    </figure>
+
+    <hr class="hairline" style="margin-top:64px">
+    <span class="ornament">❦</span>
+  </div>
+</section>
+
+<!-- ─────────────────────────────  Chapter II  ───────────────────────────── -->
+<section class="composed composed-list-grid reveal" id="chapter-ii">
+  <div class="narrow">
+    <p class="eyebrow">Chapter II</p>
+    <h2>The <em>Composition</em></h2>
+    <p style="color:var(--ink1); max-width:60ch; margin-bottom:48px; font-size:clamp(17px,0.5vw+14px,20px); line-height:1.6">
+      Every element is made by hand, every morning. The ice cream is churned in-house. The sponge is baked fresh. The meringue is whipped to order.
+    </p>
+
+    <ul class="composition-list">
+      <li>
+        <span class="label">Vanilla ice cream</span>
+        <span class="detail">Madagascar vanilla bean, 36-hour churn, served at precisely −8°C.</span>
+      </li>
+      <li>
+        <span class="label">Sponge cake</span>
+        <span class="detail">Génoise, made daily, soaked in Cointreau and simple syrup.</span>
+      </li>
+      <li>
+        <span class="label">Meringue</span>
+        <span class="detail">Italian meringue, whipped to stiff peaks, torched tableside to caramelized gold.</span>
+      </li>
+      <li>
+        <span class="label">The torch</span>
+        <span class="detail">Handheld culinary torch, applied by our pastry chef in front of your table.</span>
+      </li>
+      <li>
+        <span class="label">The plate</span>
+        <span class="detail">Limoges porcelain, hand-painted with the Delmonico crest, 1876 original pattern.</span>
+      </li>
+    </ul>
+
+    <p class="note">Serves one · Preparation 3 minutes · Theater unforgettable</p>
+
+    <div class="detail-strip">
+      <img src="assets/detail.jpg" alt="Macro detail of the hand-painted gold-leaf Delmonico crest on Limoges porcelain.">
+      <img src="assets/section-2.jpg" alt="A torch flame caramelizing meringue tableside.">
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────  Chapter III  ───────────────────────────── -->
+<section class="composed composed-photo-essay reveal" id="chapter-iii">
+  <img class="full-img" src="assets/section-2.jpg" alt="Tableside service: meringue dome ignited by torch, vanilla revealed beneath the caramelized shell.">
+  <div class="copy-block">
+    <p class="eyebrow">Chapter III</p>
+    <h2><em>Tableside</em></h2>
+    <ul class="triptych">
+      <li><span>The dome arrives on Limoges.</span></li>
+      <li><span>The torch ignites the meringue.</span></li>
+      <li><span>The first spoon breaks through the caramelized shell into cold vanilla.</span></li>
+    </ul>
+
+    <!-- Hand-torched meringue motif -->
+    <svg class="meringue-mark" width="120" height="80" viewBox="0 0 120 80" fill="none" aria-hidden="true" style="margin-top:64px">
+      <ellipse cx="60" cy="62" rx="48" ry="6" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>
+      <path d="M14 58 Q22 30 36 32 Q48 14 60 22 Q72 12 84 30 Q98 28 106 58 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M22 50 Q28 40 34 50" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.7"/>
+      <path d="M40 44 Q46 34 52 44" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.7"/>
+      <path d="M58 38 Q64 28 70 38" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.7"/>
+      <path d="M76 44 Q82 34 88 44" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.7"/>
+      <g class="flame">
+        <path d="M56 22 Q60 6 64 22 Q62 16 60 14 Q58 16 56 22 Z" fill="currentColor" opacity="0.85"/>
+        <path d="M58 18 Q60 10 62 18" fill="none" stroke="currentColor" stroke-width="0.6"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ─────────────────────────────  Chapter IV  ───────────────────────────── -->
+<section class="composed composed-timeline reveal" id="chapter-iv">
+  <div class="narrow">
+    <p class="eyebrow">Chapter IV</p>
+    <h2>One Hundred <em>Fifty</em> Years</h2>
+    <p style="color:var(--ink1); margin-bottom:48px; max-width:56ch; font-size:clamp(17px,0.5vw+14px,20px); line-height:1.6">
+      A dessert that outlasted empires.
+    </p>
+    <ol class="timeline-list">
+      <li><span class="year">1876</span><span class="event">Charles Ranhofer creates Baked Alaska for Secretary Seward's Alaska Purchase dinner.</span></li>
+      <li><span class="year">1889</span><span class="event">Baked Alaska appears in Ranhofer's published cookbook, <em>The Epicurean</em>. It becomes famous across America.</span></li>
+      <li><span class="year">1920</span><span class="event">Delmonico's closes during Prohibition. The recipe is kept in a private vault.</span></li>
+      <li><span class="year">1946</span><span class="event">Delmonico's reopens. Baked Alaska returns to the menu, unchanged.</span></li>
+      <li><span class="year">1998</span><span class="event">The original 1876 Limoges plates are authenticated and restored. Still in use.</span></li>
+      <li><span class="year">2026</span><span class="event">Baked Alaska remains the only item on the menu that has never been reformulated.</span></li>
+    </ol>
+    <span class="ornament">❦</span>
+  </div>
+</section>
+
+<!-- ─────────────────────────────  Chapter V  ───────────────────────────── -->
+<section class="composed composed-contact-card reveal" id="chapter-v">
+  <div class="narrow">
+    <p class="eyebrow">Chapter V</p>
+    <h2>The <em>Table</em></h2>
+    <p class="body-line">Open for dinner, Tuesday through Sunday. Jacket required. Reservations essential.</p>
+    <dl class="contact-dl">
+      <dt>Address</dt>
+      <dd>56 Beaver Street, New York, NY 10004</dd>
+      <dt>Hours</dt>
+      <dd>Tuesday–Sunday · 5:30pm – 11pm</dd>
+      <dt>Phone</dt>
+      <dd><a href="tel:+12125091144">+1 212 509 1144</a></dd>
+      <dt>Reservations</dt>
+      <dd><a href="mailto:reservations@delmonico.com">reservations@delmonico.com</a></dd>
+    </dl>
+
+    <div class="reservation-cta">
+      <a class="btn btn-primary" href="mailto:reservations@delmonico.com">Reserve a table</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div>
+      <div class="crest">Delmonico's <em>·</em> 1876</div>
+      <p class="attr">© 1876–2026 Delmonico's Restaurant · All texts internal</p>
+    </div>
+    <div class="made">Made for @andybae3 · 2026-04-30 · A heritage one-pager</div>
+  </div>
+</footer>
+
+<a href="https://jelly-claw.com" target="_blank" rel="noopener" class="genie-watermark"
+   aria-label="Made with Genie · jelly-claw.com">
+  <img src="favicon.svg" width="20" height="20" alt="">
+  <span>genie</span>
+</a>
+
+</body>
+</html>
